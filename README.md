@@ -90,3 +90,4 @@ Terraform configuration, GitHub integration, OIDC authentication and CI/Plan aut
 
 AWS infrastructure deployment and live application validation remain pending.
 
+# IAM permission update
