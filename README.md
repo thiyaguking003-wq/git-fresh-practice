@@ -92,3 +92,4 @@ AWS infrastructure deployment and live application validation remain pending.
 
 # IAM permission update
 # IAM website permission update
+# S3 acceleration permission update
