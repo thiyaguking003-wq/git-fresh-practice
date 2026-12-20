@@ -83,3 +83,12 @@ jobs:
 
       - name: Terraform Apply
         run: terraform apply -auto-approve tfplan
+
+      - name: Terraform Outputs
+        run: terraform output
+
+      - name: Infrastructure Validation
+        run: |
+          APP_URL=$(terraform output -raw application_url)
+          echo "Validating application: $APP_URL"
+          curl --fail --retry 5 --retry-delay 10 --retry-connrefused "$APP_URL"
