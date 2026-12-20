@@ -2,11 +2,11 @@
 
 ## Project Objective
 
-Provision AWS infrastructure using Terraform and automate infrastructure deployment through GitHub Actions.
+Automate AWS infrastructure provisioning using Terraform and GitHub Actions with secure AWS OIDC authentication.
 
 ## Architecture
 
-GitHub → GitHub Actions → Terraform → AWS Infrastructure → EC2 Nginx Web Server
+GitHub Repository → GitHub Actions → Terraform → AWS Infrastructure
 
 ## AWS Resources
 
@@ -31,49 +31,61 @@ Creates IAM Role, Instance Profile, EC2 instance and Elastic IP.
 
 ## Terraform Features
 
-- Input Variables
-- Terraform Outputs
-- Reusable Modules
+- Input Variables and Outputs
+- Reusable Terraform Modules
 - S3 Remote Backend
-- State Locking
+- Native S3 State Locking
 - S3 Versioning
 - S3 Server-Side Encryption
 - S3 Public Access Protection
-- EC2 User Data for Nginx installation
+- EC2 User Data for Nginx Installation
 
-## Deployment Steps
+## GitHub Actions CI/CD
 
-1. Configure AWS provider.
-2. Initialize Terraform.
-3. Validate Terraform configuration.
-4. Review Terraform execution plan.
-5. Apply infrastructure configuration.
-6. Verify AWS resources.
-7. Access the web application using the Elastic IP.
+1. Checkout Repository
+2. Configure AWS Credentials using OIDC
+3. Setup Terraform
+4. Terraform Format
+5. Terraform Init
+6. Terraform Validate
+7. Terraform Plan
+8. Upload Terraform Plan Artifact
+9. Optional Terraform Apply using workflow_dispatch
+
+## Security
+
+- GitHub Actions OIDC authentication
+- IAM Role with custom permissions
+- Repository and branch restricted Trust Policy
+- No AWS access keys stored in GitHub
+- Terraform state stored in private S3 backend
+
+## Deployment Status
+
+- Terraform configuration completed.
+- GitHub repository and workflow configured.
+- AWS OIDC authentication verified.
+- Terraform Format successful.
+- Terraform Init successful.
+- Terraform Validate successful.
+- Terraform Plan successful.
+- Plan Artifact uploaded successfully.
+- Optional Apply job configured and verified as skipped.
+
+## Current Infrastructure Status
+
+Terraform Plan identified 16 resources to add.
+
+AWS infrastructure has not been deployed. Terraform Apply was intentionally not executed.
 
 ## Application
 
-The EC2 instance installs and starts Nginx using User Data.
+The planned EC2 instance installs Nginx using User Data.
 
-Application URL will be available through the Elastic IP after successful deployment.
-
-## GitHub Actions
-
-The planned CI/CD workflow includes:
-
-1. Checkout
-2. Terraform Format
-3. Terraform Init
-4. Terraform Validate
-5. Terraform Plan
-6. Upload Plan Artifact
-7. Manual Approval
-8. Terraform Apply
-9. Terraform Outputs
-10. Infrastructure Validation
+The application URL will be available through the Elastic IP after deployment.
 
 ## Project Status
 
-Terraform configuration and GitHub initial commit completed.
+Terraform configuration, GitHub integration, OIDC authentication and CI/Plan automation completed.
 
-AWS infrastructure deployment and GitHub Actions automation are pending.
+AWS infrastructure deployment and live application validation remain pending.
