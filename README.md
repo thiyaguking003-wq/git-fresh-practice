@@ -24,9 +24,11 @@ GitHub Repository → GitHub Actions → Terraform → AWS Infrastructure
 ## Terraform Modules
 
 ### Networking Module
+
 Creates VPC, public subnets, Internet Gateway, route table, route associations and security group.
 
 ### Compute Module
+
 Creates IAM Role, Instance Profile, EC2 instance and Elastic IP.
 
 ## Terraform Features
@@ -62,7 +64,7 @@ Creates IAM Role, Instance Profile, EC2 instance and Elastic IP.
 
 ## Deployment Status
 
-- Terraform configuration completed.
+- Terraform configuration completed successfully.
 - GitHub repository and workflow configured.
 - AWS OIDC authentication verified.
 - Terraform Format successful.
@@ -70,26 +72,35 @@ Creates IAM Role, Instance Profile, EC2 instance and Elastic IP.
 - Terraform Validate successful.
 - Terraform Plan successful.
 - Plan Artifact uploaded successfully.
-- Optional Apply job configured and verified as skipped.
+- AWS infrastructure successfully deployed using Terraform CLI.
+- GitHub Actions CI and Plan workflow completed successfully.
 
 ## Current Infrastructure Status
 
-Terraform Plan identified 16 resources to add.
-
-AWS infrastructure has not been deployed. Terraform Apply was intentionally not executed.
+- 16 AWS resources created successfully.
+- VPC and two public subnets created.
+- Internet Gateway and public route table configured.
+- Web Security Group created.
+- EC2 instance running.
+- Elastic IP associated.
+- S3 bucket created with versioning enabled.
+- S3 server-side encryption enabled using AES256.
+- S3 public access blocked.
+- Final Terraform plan: No changes.
 
 ## Application
 
-The planned EC2 instance installs Nginx using User Data.
-
-The application URL will be available through the Elastic IP after deployment.
+- Nginx installed and started using Terraform User Data.
+- Application URL: http://13.206.125.229
+- HTTP validation: 200 OK
+- Website content verified successfully.
 
 ## Project Status
 
-Terraform configuration, GitHub integration, OIDC authentication and CI/Plan automation completed.
+Terraform infrastructure deployment completed successfully using Terraform CLI.
 
-AWS infrastructure deployment and live application validation remain pending.
+GitHub Actions CI and Plan workflow passed, and the Terraform Plan artifact was uploaded successfully.
 
-# IAM permission update
-# IAM website permission update
-# S3 acceleration permission update
+Optional GitHub Actions Apply stage is configured but has not yet been executed successfully.
+
+AWS infrastructure deployment and live application validation completed.
