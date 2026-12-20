@@ -70,51 +70,23 @@ Creates IAM Role, Instance Profile, EC2 instance and Elastic IP.
 - Terraform Validate successful.
 - Terraform Plan successful.
 - Plan Artifact uploaded successfully.
-- Optional GitHub Actions Apply job configured; execution skipped.
-- AWS infrastructure successfully deployed using Terraform CLI.
-- 16 AWS resources created successfully.
-- Live website validation successful (HTTP 200 OK).
+- Optional Apply job configured and verified as skipped.
 
 ## Current Infrastructure Status
 
-Terraform Apply completed successfully.
+Terraform Plan identified 16 resources to add.
 
-16 AWS resources created successfully.
-
-EC2 instance is running with Nginx web server.
-
-VPC, Public Subnets, Internet Gateway, Route Table and Security Group verified.
-
-S3 Bucket created with Versioning, AES256 Encryption and Public Access Block enabled.
-
-Terraform final plan completed with no changes.
-
-Live Application URL: http://13.206.125.229
-
-Live website HTTP response: 200 OK.
+AWS infrastructure has not been deployed. Terraform Apply was intentionally not executed.
 
 ## Application
 
-The EC2 instance installs and starts Nginx automatically using Terraform User Data.
+The planned EC2 instance installs Nginx using User Data.
 
-The application is accessible through the Elastic IP.
-
-Live Application URL: http://13.206.125.229
-
-HTTP response validation: 200 OK
+The application URL will be available through the Elastic IP after deployment.
 
 ## Project Status
 
-Terraform infrastructure provisioning completed successfully.
+Terraform configuration, GitHub integration, OIDC authentication and CI/Plan automation completed.
 
-GitHub repository integration and AWS OIDC authentication verified.
+AWS infrastructure deployment and live application validation remain pending.
 
-GitHub Actions CI/Plan workflow completed successfully.
-
-AWS infrastructure deployed successfully using Terraform CLI.
-
-All 16 AWS resources successfully created and Terraform state verified.
-
-Live Nginx application tested successfully.
-
-Terraform final plan confirmed no infrastructure changes.
