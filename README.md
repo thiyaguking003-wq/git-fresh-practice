@@ -53,7 +53,9 @@ Creates IAM Role, Instance Profile, EC2 instance and Elastic IP.
 7. Terraform Plan
 8. Upload Terraform Plan Artifact
 9. Optional Terraform Apply using workflow_dispatch
-
+10. Terraform Apply using workflow_dispatch
+11. Terraform Outputs
+12. Infrastructure Validation using curl
 ## Security
 
 - GitHub Actions OIDC authentication
@@ -73,6 +75,11 @@ Creates IAM Role, Instance Profile, EC2 instance and Elastic IP.
 - Terraform Plan successful.
 - Plan Artifact uploaded successfully.
 - AWS infrastructure successfully deployed using Terraform CLI.
+- GitHub Actions Workflow Run #15 completed successfully.
+- Terraform Apply completed successfully through GitHub Actions.
+- Terraform Outputs displayed successfully.
+- Infrastructure Validation completed successfully.
+- GitHub Environment Required Reviewer protection configured.
 - GitHub Actions CI and Plan workflow completed successfully.
 
 ## Current Infrastructure Status
@@ -97,10 +104,10 @@ Creates IAM Role, Instance Profile, EC2 instance and Elastic IP.
 
 ## Project Status
 
-Terraform infrastructure deployment completed successfully using Terraform CLI.
+Terraform infrastructure deployment completed successfully.
 
-GitHub Actions CI and Plan workflow passed, and the Terraform Plan artifact was uploaded successfully.
+GitHub Actions CI, Plan, Apply, Outputs and Infrastructure Validation completed successfully in Workflow Run #15.
 
-Optional GitHub Actions Apply stage is configured but has not yet been executed successfully.
+Terraform Plan artifact uploaded successfully.
 
-AWS infrastructure deployment and live application validation completed.
+AWS infrastructure deployment and live application validation completed successfully.
