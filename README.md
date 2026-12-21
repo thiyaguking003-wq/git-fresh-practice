@@ -1,50 +1,115 @@
 # Project-03: AWS Infrastructure Automation Using Terraform & GitHub Actions
 
-## Project Objective
+## 1. Project Objective
 
-Automate AWS infrastructure provisioning using Terraform and GitHub Actions with secure AWS OIDC authentication.
+Provision AWS infrastructure using Terraform and automate infrastructure deployment through GitHub Actions with secure AWS OIDC authentication.
 
-## Architecture
+## 2. Architecture
 
-GitHub Repository → GitHub Actions → Terraform → AWS Infrastructure
+Developer → GitHub Repository → GitHub Actions → AWS OIDC → Terraform → AWS Infrastructure
 
-## AWS Resources
+### AWS Infrastructure
 
-- Amazon VPC
-- Two Public Subnets
+- Custom VPC: 10.0.0.0/16
+- Two Public Subnets across two Availability Zones
 - Internet Gateway
 - Public Route Table and Associations
 - Web Security Group
-- EC2 Instance
+- Amazon EC2 Web Server
 - Elastic IP
 - Amazon S3 Bucket
-- IAM Role
-- IAM Instance Profile
+- EC2 IAM Role and Instance Profile
+- S3 Remote Terraform State
 
-## Terraform Modules
+## 3. Terraform Project Structure
+
+```text
+project-03-terraform/
+├── .github/
+│   └── workflows/
+│       └── terraform.yml
+├── modules/
+│   ├── networking/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   └── compute/
+│       ├── main.tf
+│       ├── variables.tf
+│       └── outputs.tf
+├── backend.tf
+├── main.tf
+├── provider.tf
+├── variables.tf
+├── outputs.tf
+├── terraform.tfvars
+├── .gitignore
+├── .terraform.lock.hcl
+└── README.md
+```
+
+## 4. AWS Resources
+
+Terraform provisions the VPC, two public subnets, Internet Gateway, public route table, route associations, Security Group, EC2 instance, Elastic IP, S3 bucket, IAM Role and Instance Profile.
+
+## 5. Terraform Modules
 
 ### Networking Module
-
-Creates VPC, public subnets, Internet Gateway, route table, route associations and security group.
+Creates the VPC, public subnets, Internet Gateway, public route table, route associations and web Security Group.
 
 ### Compute Module
+Creates the EC2 IAM Role, Instance Profile, EC2 web server and Elastic IP.
 
-Creates IAM Role, Instance Profile, EC2 instance and Elastic IP.
+## 6. Variables and Outputs
 
-## Terraform Features
+Configurable variables:
+- AWS Region: ap-south-1
+- Environment: dev
+- VPC CIDR: 10.0.0.0/16
+- Public Subnet CIDRs: 10.0.1.0/24 and 10.0.2.0/24
+- Instance Type: t3.micro
+- AMI ID: supplied through terraform.tfvars
 
-- Input Variables and Outputs
-- Reusable Terraform Modules
-- S3 Remote Backend
-- Native S3 State Locking
-- S3 Versioning
-- S3 Server-Side Encryption
-- S3 Public Access Protection
-- EC2 User Data for Nginx Installation
+Terraform outputs:
+- VPC ID
+- EC2 Instance ID
+- Elastic IP
+- Application URL
+- S3 Bucket Name
 
-## GitHub Actions CI/CD
+## 7. Remote State and Locking
 
-1. Checkout Repository
+Terraform uses an Amazon S3 remote backend.
+
+- State bucket: guvi-project03-tfstate-1797750128
+- State key: project-03/terraform.tfstate
+- Region: ap-south-1
+- Encryption: enabled
+- State locking: Terraform S3 native lockfile (use_lockfile = true)
+
+Terraform state and plan files are excluded from Git using .gitignore.
+
+## 8. S3 Security
+
+The project S3 bucket is configured with:
+- Versioning enabled
+- AES256 server-side encryption
+- Public access block enabled
+
+## 9. EC2 Web Server
+
+EC2 User Data automatically:
+- Updates the operating system packages
+- Installs Nginx
+- Enables and starts Nginx
+- Deploys a custom HTML landing page
+
+The web server was successfully accessed through its Elastic IP during the deployment validation.
+
+## 10. GitHub Actions CI/CD
+
+The workflow includes:
+1. Checkout
 2. Configure AWS Credentials using OIDC
 3. Setup Terraform
 4. Terraform Format
@@ -52,62 +117,66 @@ Creates IAM Role, Instance Profile, EC2 instance and Elastic IP.
 6. Terraform Validate
 7. Terraform Plan
 8. Upload Terraform Plan Artifact
-9. Optional Terraform Apply using workflow_dispatch
-10. Terraform Apply using workflow_dispatch
+9. Environment-protected optional Apply job
+10. Terraform Apply
 11. Terraform Outputs
 12. Infrastructure Validation using curl
-## Security
 
-- GitHub Actions OIDC authentication
-- IAM Role with custom permissions
-- Repository and branch restricted Trust Policy
-- No AWS access keys stored in GitHub
-- Terraform state stored in private S3 backend
+Pushes to the project-03 branch automatically trigger the CI and Plan job.
 
-## Deployment Status
+Apply is initiated manually using workflow_dispatch with run_apply=true and uses the terraform-apply GitHub Environment.
 
-- Terraform configuration completed successfully.
-- GitHub repository and workflow configured.
-- AWS OIDC authentication verified.
-- Terraform Format successful.
-- Terraform Init successful.
-- Terraform Validate successful.
-- Terraform Plan successful.
-- Plan Artifact uploaded successfully.
-- AWS infrastructure successfully deployed using Terraform CLI.
-- GitHub Actions Workflow Run #15 completed successfully.
-- Terraform Apply completed successfully through GitHub Actions.
-- Terraform Outputs displayed successfully.
-- Infrastructure Validation completed successfully.
-- GitHub Environment Required Reviewer protection configured.
-- GitHub Actions CI and Plan workflow completed successfully.
+## 11. AWS Authentication and Security
 
-## Current Infrastructure Status
+- GitHub Actions authenticates to AWS using OIDC.
+- No long-lived AWS access keys are configured in the workflow.
+- OIDC trust policy restricts access to the configured repository branch and deployment environment.
+- EC2 uses an IAM Role and Instance Profile.
+- EC2 Security Group allows inbound HTTP traffic on port 80.
+- Terraform state is stored remotely in S3 and excluded from Git.
 
-- 16 AWS resources created successfully.
-- VPC and two public subnets created.
-- Internet Gateway and public route table configured.
-- Web Security Group created.
-- EC2 instance running.
-- Elastic IP associated.
-- S3 bucket created with versioning enabled.
-- S3 server-side encryption enabled using AES256.
-- S3 public access blocked.
-- Final Terraform plan: No changes.
+Security review note: The GitHub Actions IAM policy contains some wildcard resource permissions for EC2 and S3 operations. These should be further restricted for stronger least-privilege security. The EC2 role currently has no additional permissions policy attached.
 
-## Application
+## 12. Deployment and Validation Evidence
 
-- Nginx installed and started using Terraform User Data.
-- Application URL: http://13.206.125.229
-- HTTP validation: 200 OK
-- Website content verified successfully.
+The project was successfully deployed using Terraform and GitHub Actions.
 
-## Project Status
+Evidence captured during deployment includes:
+- VPC and two public subnets
+- Internet Gateway and route table
+- Security Group
+- Running EC2 instance
+- Elastic IP
+- S3 bucket configuration
+- S3 versioning, encryption and public access protection
+- Terraform state listing
+- GitHub Actions successful workflow runs
+- Terraform Plan artifact
+- Terraform Apply and Outputs
+- Nginx HTTP 200 response
+- Website content validation
+- GitHub repository and secret scanning
 
-Terraform infrastructure deployment completed successfully.
+GitHub Actions successful execution evidence includes Workflow Runs #13 and #15.
 
-GitHub Actions CI, Plan, Apply, Outputs and Infrastructure Validation completed successfully in Workflow Run #15.
+## 13. Approval Configuration
 
-Terraform Plan artifact uploaded successfully.
+The GitHub Environment `terraform-apply` has required reviewers configured. The repository owner is the configured reviewer, and Prevent self-review is not enabled. Therefore, this is an environment approval step, but it does not provide independent reviewer separation.
 
-AWS infrastructure deployment and live application validation completed successfully.
+## 14. Current Infrastructure Status
+
+The AWS training account automatically cleaned up previously deployed resources. The successful deployment and application validation screenshots represent the historical deployment state.
+
+The previously validated application URL was:
+
+http://13.206.125.229
+
+This URL is historical and is not confirmed to be currently accessible after automatic cleanup.
+
+## 15. Conclusion
+
+This project demonstrates automated AWS infrastructure provisioning using Terraform, reusable modules, remote state management, S3 state locking, IAM OIDC authentication and GitHub Actions CI/CD.
+
+Terraform Plan, Apply, Outputs and application HTTP validation were successfully demonstrated during deployment.
+
+The repository contains the Terraform configuration, modules, workflow, README and supporting project files.
