@@ -169,7 +169,7 @@ The AWS training account automatically cleaned up previously deployed resources.
 
 The previously validated application URL was:
 
-http://13.206.125.229
+http://15.252.14.11
 
 This URL is historical and is not confirmed to be currently accessible after automatic cleanup.
 
